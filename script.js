@@ -236,8 +236,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------------------------------------------------------------------
-     7. FORMULAIRE DE CONTACT — validation + envoi simulé
+     7. FORMULAIRE DE CONTACT — validation + envoi par email
      --------------------------------------------------------------------- */
+  const CONTACT_EMAIL = 'yanodigitalab@gmail.com';
   const form = document.getElementById('contactForm');
   const successMsg = document.getElementById('formSuccess');
   const submitLabel = document.getElementById('submitLabel');
@@ -287,16 +288,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!validateForm()) return;
 
-      // Simulation d'un envoi (aucun backend connecté)
-      submitLabel.textContent = 'Envoi en cours...';
-      form.querySelector('button[type="submit"]').disabled = true;
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      const subject = encodeURIComponent('Contact depuis le site — Yano Digital Lab');
+      const body = encodeURIComponent(`Nom : ${name}\nEmail : ${email}\n\n${message}`);
 
-      setTimeout(() => {
-        submitLabel.textContent = 'Envoyer le message';
-        form.querySelector('button[type="submit"]').disabled = false;
-        successMsg.classList.add('show');
-        form.reset();
-      }, 900);
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+
+      successMsg.classList.add('show');
+      form.reset();
     });
 
     // Effacer l'erreur dès que l'utilisateur corrige le champ
