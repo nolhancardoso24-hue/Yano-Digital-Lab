@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yano Digital Lab — Sites web & Intelligence Artificielle</title>
+<meta name="description" content="Yano Digital Lab crée des sites web modernes et développe des solutions innovantes basées sur l'intelligence artificielle.">
+
+<!-- Polices Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== FOND ANIMÉ GLOBAL ==================== -->
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<!-- ==================== NAVIGATION ==================== -->
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#accueil" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2 L29 9 V23 L16 30 L3 23 V9 Z" stroke="url(#logoGrad)" stroke-width="1.6"/>
+          <circle cx="16" cy="16" r="4" fill="url(#logoGrad)"/>
+          <path d="M16 12 V4 M16 20 V28 M11 14 L4.5 10 M21 14 L27.5 10 M11 18 L4.5 22 M21 18 L27.5 22" stroke="url(#logoGrad)" stroke-width="1.2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5B8CFF"/>
+              <stop offset="0.5" stop-color="#9C6BFF"/>
+              <stop offset="1" stop-color="#2FE0D8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="logo-text">Yano<span class="logo-accent">Digital</span>Lab</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#accueil" class="nav-link active" data-nav>Accueil</a>
+      <a href="#services" class="nav-link" data-nav>Services</a>
+      <a href="#pourquoi" class="nav-link" data-nav>Pourquoi nous</a>
+      <a href="#apropos" class="nav-link" data-nav>À propos</a>
+      <a href="#contact" class="nav-link" data-nav>Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#contact" class="btn btn-glow btn-sm">Nous contacter</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Menu mobile -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#accueil" data-nav>Accueil</a>
+  <a href="#services" data-nav>Services</a>
+  <a href="#pourquoi" data-nav>Pourquoi nous</a>
+  <a href="#apropos" data-nav>À propos</a>
+  <a href="#contact" data-nav>Contact</a>
+</div>
+
+<main>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="accueil">
+    <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+    <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content reveal" data-reveal>
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Studio digital & intelligence artificielle</span>
+        <h1 class="hero-title">
+          Transformez vos idées en <span class="text-gradient">expériences digitales</span> intelligentes
+        </h1>
+        <p class="hero-subtitle">
+          Yano Digital Lab crée des sites web modernes et développe des solutions innovantes basées sur l'IA — pensés pour la performance, l'élégance et la croissance de votre entreprise.
+        </p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">
+            Découvrir nos services
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-outline">Nous contacter</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-count="60">0</span><span class="hero-stat-suffix">+</span>
+            <span class="hero-stat-label">Projets livrés</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-count="98">0</span><span class="hero-stat-suffix">%</span>
+            <span class="hero-stat-label">Clients satisfaits</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-count="24">0</span><span class="hero-stat-suffix">/7</span>
+            <span class="hero-stat-label">Support disponible</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" data-reveal data-reveal-delay="150">
+        <!-- Terminal flottant : élément signature évoquant le "laboratoire" IA -->
+        <div class="glass-panel terminal-card float-anim">
+          <div class="terminal-topbar">
+            <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+            <span class="terminal-title">yano-lab.ai</span>
+          </div>
+          <div class="terminal-body">
+            <p class="term-line"><span class="term-prompt">&gt;</span> <span class="term-text" id="typedLine"></span><span class="cursor">|</span></p>
+            <p class="term-line term-muted">// génération d'une expérience digitale intelligente</p>
+            <div class="term-tags">
+              <span class="term-tag">IA générative</span>
+              <span class="term-tag">Automatisation</span>
+              <span class="term-tag">Design premium</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel mini-card mini-card-1 float-anim float-delay-1">
+          <span class="mini-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke="url(#g1)" stroke-width="1.4" stroke-linejoin="round"/><defs><linearGradient id="g1" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#5B8CFF"/><stop offset="1" stop-color="#2FE0D8"/></linearGradient></defs></svg>
+          </span>
+          <div>
+            <p class="mini-title">Modèle IA actif</p>
+            <p class="mini-sub">Traitement en temps réel</p>
+          </div>
+        </div>
+
+        <div class="glass-panel mini-card mini-card-2 float-anim float-delay-2">
+          <div class="mini-chart" aria-hidden="true">
+            <span style="--h:35%"></span><span style="--h:55%"></span><span style="--h:40%"></span>
+            <span style="--h:70%"></span><span style="--h:50%"></span><span style="--h:85%"></span>
+          </div>
+          <p class="mini-sub">Performance +42%</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="#services" class="scroll-cue" aria-label="Défiler vers le bas">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ==================== SERVICES ==================== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head reveal" data-reveal>
+        <span class="eyebrow eyebrow-alt">Nos services</span>
+        <h2 class="section-title">Des solutions digitales pensées pour <span class="text-gradient">performer</span></h2>
+        <p class="section-subtitle">De la conception de sites web à l'intégration de l'intelligence artificielle, nous couvrons l'ensemble de votre écosystème digital.</p>
+      </div>
+
+      <div class="cards-grid">
+
+        <article class="service-card reveal" data-reveal>
+          <div class="card-glow" aria-hidden="true"></div>
+          <span class="card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 9H21" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6.5" r="0.6" fill="currentColor"/><circle cx="8.2" cy="6.5" r="0.6" fill="currentColor"/><path d="M7 22H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 18V22" stroke="currentColor" stroke-width="1.5"/></svg>
+          </span>
+          <h3 class="card-title">Création de sites web</h3>
+          <p class="card-text">Des sites vitrines et e-commerce modernes, rapides et sur-mesure, conçus pour convertir vos visiteurs en clients.</p>
+        </article>
+
+        <article class="service-card reveal" data-reveal data-reveal-delay="80">
+          <div class="card-glow" aria-hidden="true"></div>
+          <span class="card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 9L4 12L8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 9L20 12L16 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 6.5L10.5 17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3 class="card-title">Développement d'applications web</h3>
+          <p class="card-text">Des applications web robustes et évolutives, pensées pour accompagner la croissance de votre activité.</p>
+        </article>
+
+        <article class="service-card reveal" data-reveal data-reveal-delay="160">
+          <div class="card-glow" aria-hidden="true"></div>
+          <span class="card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M12 3V6M12 18V21M21 12H18M6 12H3M18.4 5.6L16.2 7.8M7.8 16.2L5.6 18.4M18.4 18.4L16.2 16.2M7.8 7.8L5.6 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3 class="card-title">Intégration de solutions IA</h3>
+          <p class="card-text">Chatbots, moteurs de recommandation, analyse de données : nous intégrons l'IA au cœur de vos outils digitaux.</p>
+        </article>
+
+        <article class="service-card reveal" data-reveal data-reveal-delay="240">
+          <div class="card-glow" aria-hidden="true"></div>
+          <span class="card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M16.5 13V20M13 16.5H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3 class="card-title">Automatisation intelligente</h3>
+          <p class="card-text">Automatisez vos processus métiers répétitifs grâce à des workflows intelligents qui vous font gagner du temps.</p>
+        </article>
+
+        <article class="service-card reveal" data-reveal data-reveal-delay="320">
+          <div class="card-glow" aria-hidden="true"></div>
+          <span class="card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 7V12C4 16.5 7.4 20.7 12 22C16.6 20.7 20 16.5 20 12V7L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12.5L11 14.5L15.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3 class="card-title">Optimisation et maintenance</h3>
+          <p class="card-text">Suivi continu, sécurité et optimisation des performances pour garantir la fiabilité de vos plateformes.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POURQUOI NOUS CHOISIR ==================== -->
+  <section class="why" id="pourquoi">
+    <div class="container why-grid">
+      <div class="why-content reveal" data-reveal>
+        <span class="eyebrow eyebrow-alt">Pourquoi nous choisir</span>
+        <h2 class="section-title">L'exigence technique, <span class="text-gradient">l'élégance</span> en plus</h2>
+        <p class="section-subtitle">
+          Chez Yano Digital Lab, chaque projet allie esthétique soignée et solidité technique. Voici ce qui nous distingue.
+        </p>
+
+        <div class="why-list">
+          <div class="why-item reveal" data-reveal>
+            <span class="why-num">01</span>
+            <div>
+              <h4>Design moderne</h4>
+              <p>Des interfaces épurées et premium, alignées avec les tendances actuelles du digital.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" data-reveal data-reveal-delay="80">
+            <span class="why-num">02</span>
+            <div>
+              <h4>Technologies innovantes</h4>
+              <p>Un socle technique moderne, performant et évolutif pour chaque projet livré.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" data-reveal data-reveal-delay="160">
+            <span class="why-num">03</span>
+            <div>
+              <h4>Intégration IA</h4>
+              <p>L'intelligence artificielle intégrée intelligemment, là où elle apporte une réelle valeur.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" data-reveal data-reveal-delay="240">
+            <span class="why-num">04</span>
+            <div>
+              <h4>Performance rapide</h4>
+              <p>Des sites optimisés pour la vitesse, le référencement et l'expérience utilisateur.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" data-reveal data-reveal-delay="320">
+            <span class="why-num">05</span>
+            <div>
+              <h4>Support personnalisé</h4>
+              <p>Un accompagnement humain et réactif, avant, pendant et après la mise en ligne.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual reveal" data-reveal data-reveal-delay="150">
+        <div class="orbit-wrap">
+          <div class="orbit-ring orbit-ring-1"></div>
+          <div class="orbit-ring orbit-ring-2"></div>
+          <div class="orbit-core glass-panel">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke="url(#g2)" stroke-width="1.3" stroke-linejoin="round"/><defs><linearGradient id="g2" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#5B8CFF"/><stop offset="0.5" stop-color="#9C6BFF"/><stop offset="1" stop-color="#2FE0D8"/></linearGradient></defs></svg>
+          </div>
+          <span class="orbit-node node-1 glass-panel">UX/UI</span>
+          <span class="orbit-node node-2 glass-panel">IA</span>
+          <span class="orbit-node node-3 glass-panel">Cloud</span>
+          <span class="orbit-node node-4 glass-panel">Data</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== À PROPOS ==================== -->
+  <section class="about" id="apropos">
+    <div class="container about-grid">
+      <div class="about-visual reveal" data-reveal>
+        <div class="glass-panel about-card">
+          <div class="about-grid-lines" aria-hidden="true"></div>
+          <div class="about-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6V12C4 16.5 7.4 20.7 12 22C16.6 20.7 20 16.5 20 12V6L12 2Z" stroke="currentColor" stroke-width="1.5"/></svg>
+            Lab digital & IA
+          </div>
+          <p class="about-quote">« Nous concevons la rencontre entre design premium et intelligence artificielle appliquée. »</p>
+        </div>
+      </div>
+
+      <div class="about-content reveal" data-reveal data-reveal-delay="150">
+        <span class="eyebrow eyebrow-alt">À propos de nous</span>
+        <h2 class="section-title">Yano Digital Lab, votre <span class="text-gradient">laboratoire digital</span></h2>
+        <p class="section-subtitle">
+          Yano Digital Lab est une entreprise spécialisée dans la création de sites web modernes et l'intégration de solutions basées sur l'intelligence artificielle. Nous accompagnons les entreprises qui souhaitent passer à la vitesse supérieure sur le digital, avec une approche à la fois créative, technique et orientée résultats.
+        </p>
+        <p class="section-subtitle">
+          Notre équipe combine expertise en développement web, design d'interface et ingénierie IA pour livrer des produits digitaux à la fois beaux, performants et intelligents.
+        </p>
+        <div class="about-tags">
+          <span class="term-tag">Innovation</span>
+          <span class="term-tag">Fiabilité</span>
+          <span class="term-tag">Créativité</span>
+          <span class="term-tag">Excellence technique</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info reveal" data-reveal>
+        <span class="eyebrow eyebrow-alt">Contact</span>
+        <h2 class="section-title">Parlons de votre <span class="text-gradient">prochain projet</span></h2>
+        <p class="section-subtitle">Une idée, un projet, une question ? Notre équipe vous répond rapidement pour construire ensemble votre prochaine expérience digitale.</p>
+
+        <div class="contact-detail">
+          <span class="mini-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6H20V18H4V6Z" stroke="currentColor" stroke-width="1.5"/><path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <span>contact@yanodigitallab.com</span>
+        </div>
+        <div class="contact-detail">
+          <span class="mini-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 16.9V19.9C22 20.5 21.5 21 20.9 21C10.4 21 2 12.6 2 2.1C2 1.5 2.5 1 3.1 1H6.1C6.6 1 7 1.4 7.1 1.9C7.3 3.3 7.7 4.7 8.2 6C8.4 6.4 8.3 6.9 8 7.2L6.4 8.8C7.7 11.3 9.7 13.3 12.2 14.6L13.8 13C14.1 12.7 14.6 12.6 15 12.8C16.3 13.3 17.7 13.7 19.1 13.9C19.6 14 20 14.5 20 15V16.9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+          <span>+33 6 00 00 00 00</span>
+        </div>
+        <div class="contact-detail">
+          <span class="mini-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22C12 22 19 15.5 19 10C19 5.6 15.9 2 12 2C8.1 2 5 5.6 5 10C5 15.5 12 22 12 22Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <span>Bordeaux, France — 100% remote</span>
+        </div>
+
+        <div class="social-row">
+          <a href="#" class="social-icon" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.9 3.87 6 2.5 6S0 4.9 0 3.5 1.12 1 2.5 1s2.48 1.1 2.48 2.5zM.5 8h4V23h-4V8zm7 0h3.8v2.05h.05c.53-1 1.83-2.05 3.76-2.05C19.1 8 21 10 21 13.7V23h-4v-8.4c0-2-.04-4.6-2.8-4.6-2.8 0-3.2 2.2-3.2 4.45V23h-4V8z"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></svg></a>
+          <a href="#" class="social-icon" aria-label="X / Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22L14.9 10.2 23.3 22H16.7L11.6 14.9 5.7 22H2.6L10.2 13.2 2.1 2H8.9L13.5 8.5 18.9 2Z"/></svg></a>
+          <a href="#" class="social-icon" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12.2c0 5.4 3.5 10 8.4 11.6.6.1.8-.3.8-.6v-2.2c-3.4.7-4.2-1.6-4.2-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.6-1.4-5.6-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.9 5.6-5.6 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.9-1.6 8.4-6.2 8.4-11.6C24 5.4 18.6 0 12 0z"/></svg></a>
+        </div>
+      </div>
+
+      <form class="contact-form glass-panel reveal" data-reveal data-reveal-delay="150" id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="name">Nom complet</label>
+          <input type="text" id="name" name="name" placeholder="Votre nom" required>
+          <span class="form-error" data-error-for="name"></span>
+        </div>
+        <div class="form-group">
+          <label for="email">Adresse email</label>
+          <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
+          <span class="form-error" data-error-for="email"></span>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Parlez-nous de votre projet..." required></textarea>
+          <span class="form-error" data-error-for="message"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <span id="submitLabel">Envoyer le message</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="form-success" id="formSuccess" role="status">
+          Merci ! Votre message a bien été envoyé — nous revenons vers vous très vite.
+        </p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#accueil" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 2 L29 9 V23 L16 30 L3 23 V9 Z" stroke="url(#logoGradFooter)" stroke-width="1.6"/>
+            <circle cx="16" cy="16" r="4" fill="url(#logoGradFooter)"/>
+            <defs>
+              <linearGradient id="logoGradFooter" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#5B8CFF"/><stop offset="0.5" stop-color="#9C6BFF"/><stop offset="1" stop-color="#2FE0D8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">Yano<span class="logo-accent">Digital</span>Lab</span>
+      </a>
+      <p class="footer-tagline">Sites web modernes & solutions IA sur-mesure.</p>
+    </div>
+
+    <div class="footer-links">
+      <h5>Navigation</h5>
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#pourquoi">Pourquoi nous</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-links">
+      <h5>Réseaux sociaux</h5>
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+      <a href="#">X (Twitter)</a>
+      <a href="#">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© <span id="year"></span> Yano Digital Lab. Tous droits réservés.</p>
+      <p class="footer-made">Conçu avec précision, propulsé par l'IA.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Bouton retour en haut -->
+<button id="backToTop" class="back-to-top" aria-label="Retour en haut de page">
+  <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
